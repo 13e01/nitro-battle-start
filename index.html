@@ -5,9 +5,9 @@
 .host{background:radial-gradient(ellipse at 50% 25%,#442278 0%,transparent 53%),radial-gradient(ellipse at 20% 100%,#201540,transparent 52%),#090912;overflow-x:hidden;font-family:Inter,Arial,sans-serif}
 .host:before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(118deg,transparent 0 7vw,#ffffff06 7vw calc(7vw + 1px));pointer-events:none}
 .host #dvd,body:not(.host) .hostArt,body:not(.host) .brand{display:none}
-.brand{position:absolute;top:22px;left:5%;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:900;letter-spacing:-.05em}
+.brand{margin:0;color:white;text-decoration:none;z-index:2;position:absolute;top:22px;left:5%;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:900;letter-spacing:-.05em}
 .brand svg{width:38px}
-.host #lang,.host a{border-radius:60px;border:1px solid #ffffff26;background:#ffffff0a;padding:13px 21px;color:white;font-weight:700}
+.host #lang,.host #direct{border-radius:60px;border:1px solid #ffffff26;background:#ffffff0a;padding:13px 21px;color:white;font-weight:700}
 .host main{margin:84px 0 18px;width:min(92vw,570px);padding:22px}
 .hostArt{width:min(52vw,29vh,270px);display:block;margin:0 auto;filter:drop-shadow(0 14px 28px #9d53ff77);animation:idle 1s ease-in-out infinite alternate}
 .host h1{font-size:clamp(31px,7.6vw,68px);margin:0 0 36px;line-height:.95}
@@ -15,10 +15,10 @@
 .host p{max-width:390px;margin:14px auto 24px}
 .host .bar{max-width:350px;margin:0 auto;border-radius:12px}
 .host .bar:after{border-radius:inherit;background:#c0fb2e}
-.host a{margin-top:32px;text-decoration:none;font-size:14px}
+.host #direct{margin-top:32px;text-decoration:none;font-size:14px}
 .host :is(a,button):hover{background:#ffffff1c}
 @media(prefers-reduced-motion:reduce){.hostArt{animation:none}}
-</style></head><body><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 88" role="img" aria-label="QYZYQ Games">
+</style></head><body><a class="brand" href="https://qyzyq.safelore13.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="QYZYQ Games Store"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 88" role="img" aria-label="QYZYQ Games">
  <path fill="#fafafa" d="M40 1 72 6Q78 7 78 13V60Q78 67 72 70L46 84Q40 87 34 84L8 70Q2 67 2 60V13Q2 7 8 6Z"/>
  <g fill="none" stroke="#111218" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="square">
   <path id="q" d="M10 24Q10 21 13 21H16Q19 21 19 24V43Q19 46 16 46H13Q10 46 10 43ZM15 41L20 49"/>
@@ -29,7 +29,7 @@
  <path transform="translate(14 57)" stroke="#111218" fill="none" stroke-width="2.55" d="M7.5 2H1v9h6.5V6.5H4M10.7 12l3-10h2l3 10m-7-3.5h6M22 12V2h1l3 5 3-5h1v10M41 2h-7v9h7M34 6.5h6M52 2h-7v4.5h6.5V11H44"/>
  <path fill="#111218" d="M34 74h12l-6 4Z"/>
 </svg>
- QYZYQ</div><img id="dvd" src="icon.svg" alt="" aria-hidden="true"><button id="lang" type="button">Қазақша</button><main><svg class="hostArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 210 1200 565" fill="none" aria-hidden="true">
+ QYZYQ</a><img id="dvd" src="icon.svg" alt="" aria-hidden="true"><button id="lang" type="button">Қазақша</button><main><svg class="hostArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 210 1200 565" fill="none" aria-hidden="true">
   <defs>
    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb96d"/><stop offset=".48" stop-color="#ff4d9a"/><stop offset="1" stop-color="#a419f4"/></linearGradient>
    <radialGradient id="sky"><stop stop-color="#f535c1"/><stop offset=".46" stop-color="#6d22dd"/><stop offset="1" stop-color="#250953" stop-opacity="0"/></radialGradient>
