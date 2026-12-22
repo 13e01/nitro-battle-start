@@ -1,9 +1,51 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11121c"><title>NITRO BATTLE</title><link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 90%,#302052,transparent 65%),#11121c;color:#f4f5fa;font:16px system-ui,sans-serif}main{width:min(90vw,560px);text-align:center;padding:32px 12px}h1{font-size:clamp(34px,8vw,68px);font-weight:950;letter-spacing:-.06em;font-style:italic;margin:0 0 48px}h1 span{color:#d5ff38}h2{font-size:clamp(22px,5vw,32px)}p{color:#c0c3d2;line-height:1.6}.road{height:64px;position:relative;overflow:hidden;border-bottom:2px dashed #ffffff50;margin:24px 0}.car{width:100px;position:absolute;left:calc(50% - 50px);bottom:6px;animation:idle .8s ease-in-out infinite alternate}.bar{height:5px;background:#ffffff15;overflow:hidden;border-radius:5px}.bar:after{content:"";display:block;width:35%;height:100%;background:#d5ff38;animation:load 1.5s ease-in-out infinite alternate}a,button{color:#d5ff38;background:none;border:0;font:inherit;cursor:pointer}a{display:inline-block;margin-top:24px}button{position:absolute;right:20px;top:20px}@keyframes load{to{transform:translateX(185%)}}@keyframes idle{to{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-#dvd{position:fixed;left:0;top:0;width:clamp(48px,8vw,88px);height:auto;pointer-events:none;z-index:0;will-change:transform}main{position:relative;z-index:1}#lang{z-index:2}@media(prefers-reduced-motion:reduce){#dvd{display:none}}</style></head><body><img id="dvd" src="icon.svg" alt="" aria-hidden="true"><button id="lang" type="button">Қазақша</button><main><h1>NITRO <span>BATTLE</span></h1><h2 id="heading">Упс, сервер спит...</h2><p id="message" role="status" aria-live="polite">Подождите минуточку! Мы уже будим сервер. Игра откроется сама.</p><div class="bar" aria-hidden="true"></div><a id="direct" href="https://nitro-battle.onrender.com/admin">Открыть панель напрямую</a></main><script>
-const origin='https://nitro-battle.onrender.com';const requested=new URLSearchParams(location.search).get('to')||'/admin';const path=/^\/(?:admin|owner|play\/[A-Z0-9]{5}|screen\/[A-Z0-9]{5})?$/i.test(requested)?requested:'/admin';const target=origin+path;document.getElementById('direct').href=target;
-let kz=false,slow=false;function render(){document.documentElement.lang=kz?'kk':'ru';document.getElementById('lang').textContent=kz?'Русский':'Қазақша';document.getElementById('heading').textContent=kz?'Ой, сервер ұйықтап қалыпты...':'Упс, сервер спит...';document.getElementById('message').textContent=kz?(slow?'Сервер әлі оянған жоқ сияқты. Тағы сәл күте тұрыңыз!':'Бір минут күте тұрыңыз! Серверді оятып жатырмыз. Ойын өзі ашылады.'):(slow?'Кажется, сервер ещё не проснулся. Ещё немного терпения!':'Подождите минуточку! Мы уже будим сервер. Игра откроется сама.');document.getElementById('direct').textContent=kz?'Басқару панелін тікелей ашу':'Открыть панель напрямую'}document.getElementById('lang').onclick=()=>{kz=!kz;render()};setTimeout(()=>{if(document.querySelector('.bar').style.display!=='none'){slow=true;render()}},75000);
+#dvd{position:fixed;left:0;top:0;width:clamp(48px,8vw,88px);height:auto;pointer-events:none;z-index:0;will-change:transform}main{position:relative;z-index:1}#lang{z-index:2}@media(prefers-reduced-motion:reduce){#dvd{display:none}}
+.host{background:radial-gradient(ellipse at 50% 25%,#442278 0%,transparent 53%),radial-gradient(ellipse at 20% 100%,#201540,transparent 52%),#090912;overflow-x:hidden;font-family:Inter,Arial,sans-serif}
+.host:before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(118deg,transparent 0 7vw,#ffffff06 7vw calc(7vw + 1px));pointer-events:none}
+.host #dvd,body:not(.host) .hostArt,body:not(.host) .brand{display:none}
+.brand{position:absolute;top:22px;left:5%;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:900;letter-spacing:-.05em}
+.brand svg{width:38px}
+.host #lang,.host a{border-radius:60px;border:1px solid #ffffff26;background:#ffffff0a;padding:13px 21px;color:white;font-weight:700}
+.host main{margin:84px 0 18px;width:min(92vw,570px);padding:22px}
+.hostArt{width:min(52vw,29vh,270px);display:block;margin:0 auto;filter:drop-shadow(0 14px 28px #9d53ff77);animation:idle 1s ease-in-out infinite alternate}
+.host h1{font-size:clamp(31px,7.6vw,68px);margin:0 0 36px;line-height:.95}
+.host h2{font-size:clamp(20px,4vw,25px);margin:0;letter-spacing:-.03em}
+.host p{max-width:390px;margin:14px auto 24px}
+.host .bar{max-width:350px;margin:0 auto;border-radius:12px}
+.host .bar:after{border-radius:inherit;background:#c0fb2e}
+.host a{margin-top:32px;text-decoration:none;font-size:14px}
+.host :is(a,button):hover{background:#ffffff1c}
+@media(prefers-reduced-motion:reduce){.hostArt{animation:none}}
+</style></head><body><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 88" role="img" aria-label="QYZYQ Games">
+ <path fill="#fafafa" d="M40 1 72 6Q78 7 78 13V60Q78 67 72 70L46 84Q40 87 34 84L8 70Q2 67 2 60V13Q2 7 8 6Z"/>
+ <g fill="none" stroke="#111218" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="square">
+  <path id="q" d="M10 24Q10 21 13 21H16Q19 21 19 24V43Q19 46 16 46H13Q10 46 10 43ZM15 41L20 49"/>
+  <path id="y" d="M23 21L27 33L31 21M27 33V46"/>
+  <path d="M36 21H44L36 46H44"/>
+  <use href="#y" x="26"/><use href="#q" x="51"/>
+ </g>
+ <path transform="translate(14 57)" stroke="#111218" fill="none" stroke-width="2.55" d="M7.5 2H1v9h6.5V6.5H4M10.7 12l3-10h2l3 10m-7-3.5h6M22 12V2h1l3 5 3-5h1v10M41 2h-7v9h7M34 6.5h6M52 2h-7v4.5h6.5V11H44"/>
+ <path fill="#111218" d="M34 74h12l-6 4Z"/>
+</svg>
+ QYZYQ</div><img id="dvd" src="icon.svg" alt="" aria-hidden="true"><button id="lang" type="button">Қазақша</button><main><svg class="hostArt" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270">
+<g transform="rotate(-12 200 135)" stroke-linejoin="round">
+<path fill="#ffbc35" d="M7 120h200l-51 33H36l40-16H4l55-10z"/><path fill="#fff3a9" d="M25 166h194v21H7l52-10z"/>
+<path d="M80 166l20-54 84-38h78l42 57 64 18 10 39H74Z" fill="#ff582e" stroke="#321229" stroke-width="8"/>
+<path fill="#221734" d="M126 119l63-33h58l29 40z"/><path d="M203 86v40" stroke="#ff782e" stroke-width="9"/>
+<path fill="#ffac2e" d="M100 131l202 9 40 14-212 9z"/><path fill="#fff8ac" d="M325 150l38 7 5 13h-24z"/>
+<path stroke="#351329" stroke-width="7" d="M74 190h308M108 125l-9-46H70h57"/>
+<g stroke="#1b1232" stroke-width="15" fill="#ebebff"><circle cx="137" cy="184" r="28"/><circle cx="310" cy="184" r="28"/></g>
+<path fill="#fff" d="M234 117l-44 41h22l-14 34 55-49h-26z"/>
+</g></svg>
+<h1>NITRO <span>BATTLE</span></h1><h2 id="heading">Упс, сервер спит...</h2><p id="message" role="status" aria-live="polite">Подождите минуточку! Мы уже будим сервер. Игра откроется сама.</p><div class="bar" aria-hidden="true"></div><a id="direct" href="https://nitro-battle.onrender.com/admin">Открыть панель напрямую</a></main><script>
+const origin='https://nitro-battle.onrender.com';const requested=new URLSearchParams(location.search).get('to')||'/admin';const path=/^\/(?:admin|owner|play\/[A-Z0-9]{5}|screen\/[A-Z0-9]{5})?$/i.test(requested)?requested:'/admin';const shop=requested==='qyzyq'||requested==='qyzyq-render';
+const shopOrigin=requested==='qyzyq-render'?'https://qyzyq.onrender.com':'https://qyzyq.safelore13.workers.dev';
+const target=shop?shopOrigin+'/games/nitro-battle?ready=1':origin+path;
+if(shop||path==='/admin'||path==='/owner')document.body.classList.add('host');
+document.getElementById('direct').href=target;
+let kz=new URLSearchParams(location.search).get("lang")==="kk",slow=false;function render(){document.documentElement.lang=kz?'kk':'ru';document.getElementById('lang').textContent=kz?'Русский':'Қазақша';document.getElementById('heading').textContent=kz?'Ой, сервер ұйықтап қалыпты...':'Упс, сервер спит...';document.getElementById('message').textContent=kz?(slow?'Сервер әлі оянған жоқ сияқты. Тағы сәл күте тұрыңыз!':'Бір минут күте тұрыңыз! Серверді оятып жатырмыз. Ойын өзі ашылады.'):(slow?'Кажется, сервер ещё не проснулся. Ещё немного терпения!':'Подождите минуточку! Мы уже будим сервер. Игра откроется сама.');document.getElementById('direct').textContent=kz?'Басқару панелін тікелей ашу':'Открыть панель напрямую'}document.getElementById('lang').onclick=()=>{kz=!kz;render()};render();setTimeout(()=>{if(document.querySelector('.bar').style.display!=='none'){slow=true;render()}},75000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 async function check(){try{const r=await fetch(origin+'/health',{cache:'no-store',signal:AbortSignal.timeout(65000)});if(r.ok&&(await r.json()).ok===true){location.replace(target);return}}catch{}setTimeout(check,4000)}check();
  
